@@ -1,1 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENT Clinical Reference &amp; Patient Education Library</title>
+  <style>
+    :root {
+      --teal: #2b5954;
+      --teal-light: #e6f0ee;
+      --navy: #0f4c81;
+      --navy-light: #eef5fb;
+      --cream: #faf6f0;
+      --border: #e2e8f0;
+      --text: #1f2937;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background-color: var(--teal);
+      color: #ffffff;
+      padding: 24px 20px;
+      border-bottom: 4px solid #1e3f3b;
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      font-weight: normal;
+    }
+    header .subtitle {
+      margin: 4px 0 0 0;
+      font-size: 0.9rem;
+      color: #cce3df;
+    }
+    .dev-credit {
+      text-align: right;
+      font-size: 0.82rem;
+      color: #d1e7e4;
+      line-height: 1.35;
+    }
+    .dev-credit strong {
+      color: #ffffff;
+    }
+    main {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 20px 48px 20px;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .filter-select {
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+    }
+    .tag {
+      background: var(--teal-light);
+      color: var(--teal);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .updated {
+      color: var(--muted);
+    }
+    .card h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+    .card p {
+      margin: 0 0 16px 0;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-pa {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-patient {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .btn-info {
+      background: var(--cream);
+      color: #8a4b20;
+      border: 1px solid #e6d5c1;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1000px;
+      margin: 0 auto 32px auto;
+      padding: 16px 20px 0 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ENT Clinical Reference &amp; Patient Library</h1>
+        <p class="subtitle">Verified Provider Guides &amp; Print-Ready Patient Education Handouts</p>
+      </div>
+      <div class="dev-credit">
+        <strong>Developer: Alan L. Cowan, MD, MHI, CAHIMS</strong><br />
+        Otolaryngology &ndash; Head &amp; Neck Surgery
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search diagnosis (e.g., Otitis Media, Tinnitus, Sinusitis)..." />
+      <select id="categoryFilter" class="filter-select">
+        <option value="All">All Subspecialties</option>
+        <option value="Otology">Otology &amp; Hearing</option>
+        <option value="Pediatric ENT">Pediatric ENT</option>
+        <option value="Rhinology">Rhinology &amp; Sinus</option>
+        <option value="Head & Neck / Endocrine">Head &amp; Neck / Endocrine</option>
+        <option value="Laryngology">Laryngology</option>
+      </select>
+    </div>
+
+    <div id="topicGrid" class="grid"></div>
+  </main>
+
+  <footer>
+    <span>All materials sourced from AAO-HNS, ATA, ARS, AAP, NCCN, and NIH guidelines.</span>
+    <span>Internal clinic reference &amp; patient education only &mdash; contains no PHI.</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // ADD NEW TOPICS HERE:
+    // Upload your PDFs/images into the "files/" folder in GitHub, then add
+    // one block below matching the exact filenames.
+    // =========================================================================
+    const TOPICS = [
+      {
+        title: "Chronic Otitis Media in Children (OME)",
+        category: "Pediatric ENT",
+        updated: "2026-12",
+        summary: "Evaluation, watchful waiting, audiometry, and AAO-HNS 2022 tympanostomy tube criteria.",
+        paFile: "files/PA_Reference_Pediatric_Chronic_Otitis_Media.pdf",
+        patientFile: "files/Patient_Handout_Pediatric_OME_Warm_Fixed.pdf",
+        infographicFile: "files/Infographic_Pediatric_OME.png" // Set to "" if no infographic
+      },
+      {
+        title: "Tinnitus in Adults",
+        category: "Otology",
+        updated: "2026-12",
+        summary: "Primary vs. secondary workup, imaging criteria, CBT/hearing aid management, and surgical red flags.",
+        paFile: "files/PA_Reference_Adult_Tinnitus.pdf",
+        patientFile: "files/Patient_Handout_Adult_Tinnitus_Warm_Fixed.pdf",
+        infographicFile: ""
+      }
+    ];
+
+    const grid = document.getElementById("topicGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    function render() {
+      const q = searchInput.value.toLowerCase().trim();
+      const cat = categoryFilter.value;
+
+      const filtered = TOPICS.filter(t => {
+        const matchesCat = cat === "All" || t.category === cat;
+        const matchesQuery =
+          t.title.toLowerCase().includes(q) ||
+          t.summary.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">No matching ENT topics found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => `
+        <div class="card">
+          <div>
+            <div class="card-meta">
+              <span class="tag">${t.category}</span>
+              <span class="updated">Updated ${t.updated}</span>
+            </div>
+            <h2>${t.title}</h2>
+            <p>${t.summary}</p>
+          </div>
+          <div class="btn-group">
+            ${t.paFile ? `<a class="btn btn-pa" href="${t.paFile}" target="_blank">PA Clinical Reference (PDF)</a>` : ""}
+            ${t.patientFile ? `<a class="btn btn-patient" href="${t.patientFile}" target="_blank">Patient Handout (Print PDF)</a>` : ""}
+            ${t.infographicFile ? `<a class="btn btn-info" href="${t.infographicFile}" target="_blank">Patient Infographic (Visual)</a>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", render);
+    categoryFilter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
