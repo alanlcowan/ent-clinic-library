@@ -195,7 +195,7 @@
 
   <main>
     <div class="controls">
-      <input type="text" id="searchInput" class="search-box" placeholder="Search diagnosis (e.g., Otitis Media, Tinnitus, Sinusitis)..." />
+      <input type="text" id="searchInput" class="search-box" placeholder="Search diagnosis (e.g., Otitis Media, Thyroid Nodule, Sinusitis)..." />
       <select id="categoryFilter" class="filter-select">
         <option value="All">All Subspecialties</option>
         <option value="Otology">Otology &amp; Hearing</option>
@@ -215,29 +215,24 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // ADD NEW TOPICS HERE:
-    // Upload your PDFs/images into the "files/" folder in GitHub, then add
-    // one block below matching the exact filenames.
-    // =========================================================================
     const TOPICS = [
       {
-        title: "Chronic Otitis Media in Children (OME)",
-        category: "Pediatric ENT",
-        updated: "2026-12",
-        summary: "Evaluation, watchful waiting, audiometry, and AAO-HNS 2022 tympanostomy tube criteria.",
-        paFile: "files/PA_Reference_Pediatric_Chronic_Otitis_Media.pdf",
-        patientFile: "files/Patient_Handout_Pediatric_OME_Warm_Fixed.pdf",
-        infographicFile: "files/Infographic_Pediatric_OME.png" // Set to "" if no infographic
-      },
-      {
-        title: "Tinnitus in Adults",
+        title: "Chronic Otitis Media (COM / CSOM)",
         category: "Otology",
         updated: "2026-12",
-        summary: "Primary vs. secondary workup, imaging criteria, CBT/hearing aid management, and surgical red flags.",
-        paFile: "files/PA_Reference_Adult_Tinnitus.pdf",
-        patientFile: "files/Patient_Handout_Adult_Tinnitus_Warm_Fixed.pdf",
-        infographicFile: ""
+        summary: "Evaluation, otomicroscopy, topical fluoroquinolone therapy, dry ear precautions, and tympanoplasty/mastoidectomy surgical criteria.",
+        paFile: "files/Chronic_Otitis_Media_PA_Clinical_Reference.pdf",
+        patientFile: "files/Chronic_Otitis_Media_Patient_Handout.pdf",
+        infographicFile: "files/Chronic_Otitis_Media_Infographic.jpg"
+      },
+      {
+        title: "Thyroid Nodule (Adult)",
+        category: "Head & Neck / Endocrine",
+        updated: "2026-12",
+        summary: "ATA-guided TSH and neck ultrasound workup, Bethesda cytopathology risk stratification, FNA criteria, and surgical indications.",
+        paFile: "files/Thyroid_Nodule_PA_Clinical_Reference.pdf",
+        patientFile: "files/Thyroid_Nodule_Patient_Handout.pdf",
+        infographicFile: "files/Thyroid_Nodule_Infographic.jpg"
       }
     ];
 
