@@ -10,6 +10,8 @@
       --teal-light: #e6f0ee;
       --navy: #0f4c81;
       --navy-light: #eef5fb;
+      --rust: #9c5221;
+      --rust-light: #fdf3ec;
       --cream: #faf6f0;
       --border: #e2e8f0;
       --text: #1f2937;
@@ -117,6 +119,10 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
+    .tag-postop {
+      background: var(--rust-light);
+      color: var(--rust);
+    }
     .updated {
       color: var(--muted);
     }
@@ -154,6 +160,10 @@
       background: var(--teal);
       color: #ffffff;
     }
+    .btn-postop {
+      background: var(--rust);
+      color: #ffffff;
+    }
     .btn-info {
       background: var(--cream);
       color: #8a4b20;
@@ -184,7 +194,7 @@
     <div class="header-inner">
       <div>
         <h1>ENT Clinical Reference &amp; Patient Library</h1>
-        <p class="subtitle">Verified Provider Guides &amp; Print-Ready Patient Education Handouts</p>
+        <p class="subtitle">Verified Provider Guides, Patient Handouts &amp; Post-Operative Instructions</p>
       </div>
       <div class="dev-credit">
         <strong>Developer: Alan L. Cowan, MD, MHI, CAHIMS</strong><br />
@@ -195,9 +205,10 @@
 
   <main>
     <div class="controls">
-      <input type="text" id="searchInput" class="search-box" placeholder="Search diagnosis (e.g., Otitis Media, Thyroid Nodule, Sinusitis)..." />
+      <input type="text" id="searchInput" class="search-box" placeholder="Search diagnosis or surgery (e.g., Otitis Media, Thyroid Nodule, Tonsillectomy)..." />
       <select id="categoryFilter" class="filter-select">
-        <option value="All">All Subspecialties</option>
+        <option value="All">All Categories</option>
+        <option value="Post-Operative Instructions">Post-Operative Instructions</option>
         <option value="Otology">Otology &amp; Hearing</option>
         <option value="Pediatric ENT">Pediatric ENT</option>
         <option value="Rhinology">Rhinology &amp; Sinus</option>
@@ -210,7 +221,7 @@
   </main>
 
   <footer>
-    <span>All materials sourced from AAO-HNS, ATA, ARS, AAP, NCCN, and NIH guidelines.</span>
+    <span>Sourced from AAO-HNS, ATA, ARS, AAP, NCCN, NIH, Mayo Clinic, Cleveland Clinic, Johns Hopkins, Stanford, Harvard, NHS &amp; Health Canada.</span>
     <span>Internal clinic reference &amp; patient education only &mdash; contains no PHI.</span>
   </footer>
 
@@ -223,6 +234,7 @@
         summary: "Evaluation, otomicroscopy, topical fluoroquinolone therapy, dry ear precautions, and tympanoplasty/mastoidectomy surgical criteria.",
         paFile: "files/Chronic_Otitis_Media_PA_Clinical_Reference.pdf",
         patientFile: "files/Chronic_Otitis_Media_Patient_Handout.pdf",
+        postOpFile: "",
         infographicFile: "files/Chronic_Otitis_Media_Infographic.jpg"
       },
       {
@@ -232,7 +244,18 @@
         summary: "ATA-guided TSH and neck ultrasound workup, Bethesda cytopathology risk stratification, FNA criteria, and surgical indications.",
         paFile: "files/Thyroid_Nodule_PA_Clinical_Reference.pdf",
         patientFile: "files/Thyroid_Nodule_Patient_Handout.pdf",
+        postOpFile: "",
         infographicFile: "files/Thyroid_Nodule_Infographic.jpg"
+      },
+      {
+        title: "Tonsillectomy (Post-Operative Care)",
+        category: "Post-Operative Instructions",
+        updated: "2026-12",
+        summary: "10-14 day recovery guide covering hydration, soft diet, pain schedule, normal scabs/referred ear pain, FAQs, and bleeding precautions.",
+        paFile: "",
+        patientFile: "",
+        postOpFile: "files/Tonsillectomy_Post_Op_Instructions.pdf",
+        infographicFile: ""
       }
     ];
 
@@ -254,15 +277,17 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty">No matching ENT topics found.</div>`;
+        grid.innerHTML = `<div class="empty">No matching ENT topics or post-operative instructions found.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(t => `
+      grid.innerHTML = filtered.map(t => {
+        const isPostOp = t.category === "Post-Operative Instructions";
+        return `
         <div class="card">
           <div>
             <div class="card-meta">
-              <span class="tag">${t.category}</span>
+              <span class="tag ${isPostOp ? "tag-postop" : ""}">${t.category}</span>
               <span class="updated">Updated ${t.updated}</span>
             </div>
             <h2>${t.title}</h2>
@@ -271,10 +296,12 @@
           <div class="btn-group">
             ${t.paFile ? `<a class="btn btn-pa" href="${t.paFile}" target="_blank">PA Clinical Reference (PDF)</a>` : ""}
             ${t.patientFile ? `<a class="btn btn-patient" href="${t.patientFile}" target="_blank">Patient Handout (Print PDF)</a>` : ""}
+            ${t.postOpFile ? `<a class="btn btn-postop" href="${t.postOpFile}" target="_blank">Post-Op Instructions (Print PDF)</a>` : ""}
             ${t.infographicFile ? `<a class="btn btn-info" href="${t.infographicFile}" target="_blank">Patient Infographic (Visual)</a>` : ""}
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     searchInput.addEventListener("input", render);
